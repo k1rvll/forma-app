@@ -9,12 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--b:#26201D;--i:#161210;--c:#2F2723;--cr:#EAE4D8;--g:#B8924F;--m:#A89F92;--e:cubic-bezier(.22,1,.36,1);--e2:cubic-bezier(.45,.05,.15,1);--sans:Manrope,-apple-system,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+:root{--b:#26201D;--i:#161210;--c:#2F2723;--cr:#EAE4D8;--g:#B8924F;--m:#A89F92;--e:cubic-bezier(.22,1,.36,1);--e2:cubic-bezier(.3,.55,.2,1);--sans:Manrope,-apple-system,system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;background:var(--i);color:var(--cr);font:500 14px var(--sans);touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
 #app,.sh{height:var(--H,auto)}#app{position:fixed;inset:0;overflow:hidden;background:var(--i)}
-.sc{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(var(--b),var(--i));transition:transform .55s var(--e2),opacity .55s var(--e2);overflow-y:auto;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 14px);background:linear-gradient(var(--b),var(--i));transition:transform .45s var(--e2),opacity .45s var(--e2);overflow-y:auto;overflow-x:hidden;will-change:transform,opacity;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .fr{transform:translate3d(100%,0,0)}.fl{transform:translate3d(-22%,0,0);opacity:0}
 .lg{display:block;margin-left:auto;margin-right:auto;fill:var(--cr);fill-rule:evenodd}
 .top{display:flex;align-items:center;gap:0;margin-top:6px;position:relative;justify-content:center;height:40px;color:var(--m);font-size:12px}
@@ -51,7 +51,7 @@ h1,h2{font:italic 500 36px/1.1 var(--serif);margin:0 0 16px}h1{text-align:center
 .cd p{display:flex;justify-content:space-between;margin:0;padding:12px 0;border-top:1px solid rgba(234,228,216,.1)}.cd p span{color:var(--m);font-weight:400;font-size:12px;display:block}
 @keyframes up{from{opacity:0;transform:translateY(40px)}}@keyframes pop{from{opacity:0;transform:scale(.5)}}@keyframes dr{from{stroke-dashoffset:60}}
 .u{animation:up .9s var(--e) both}.cn{margin:auto 0;text-align:center}
-.ff{opacity:0;transform:none}.sc.t{padding-bottom:0;overflow:hidden}.bd{flex:1;overflow-y:auto;margin:0 -20px;padding:0 20px 16px}
+.ff{opacity:0;transform:none}.sc.t{padding-bottom:0;overflow:hidden}.bd{flex:1;overflow-y:auto;overflow-x:hidden;margin:0 -20px;padding:0 20px 16px}
 .tb{flex:none;display:flex;margin:0 -20px;padding:8px 8px calc(env(safe-area-inset-bottom) + 6px);background:var(--i);border-top:1px solid rgba(234,228,216,.12)}
 .tb button{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--m);font-size:10.5px;padding:6px 0;transition:color .3s}.tb .on{color:var(--g);font-weight:700}.tb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .gr{color:var(--m);font-size:12px;margin:14px 0 0}.nm{font:italic 500 32px/1.1 var(--serif);margin:2px 0 10px}
@@ -94,7 +94,7 @@ const IC={home:'<path d="M4 20V10l8-7 8 7v10z"/>',rec:'<rect x="4" y="5" width="
 const TB=a=>`<nav class="tb">${[["home","Главная"],["rec","Записи"],["mst","Мастера"],["prof","Профиль"]].map(t=>`<button class="${t[0]==a?"on":""}" data-a="tab:${t[0]}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</button>`).join("")}</nav>`;
 const T=(a,c)=>`<div class="bd">${c}</div>${TB(a)}`,nms=()=>M.filter((m,i)=>S.f[i]).map(m=>m[1].split(" ")[0].replace(",","")).join(", "),dt=()=>`${DN[S.day-7]}, ${S.day} декабря, ${S.slot}`;
 const NV=()=>S.booked?`<div class="cr"><small>БЛИЖАЙШАЯ ЗАПИСЬ</small><h3>${dt()}</h3><p>${nms()}</p></div>`:`<div class="cr"><small>ЗАПИСЕЙ НЕТ</small><h3>Пока нет записей</h3><p>Запишитесь — и мы напомним о визите</p></div>`;
-const RU=()=>S.booked?`<div class="cr"><small>ЧЕРЕЗ 5 ДНЕЙ</small><h3>${dt()}</h3><p>${nms()}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn o" style="margin:0;height:44px" data-a="x:mv">Перенести</button><button class="btn o" style="margin:0;height:44px;border-color:transparent;color:var(--m)" data-a="x:cx">Отменить</button></div></div>`:`<div style="text-align:center;padding:40px 0"><h2 style="margin:0 0 8px">Пока нет записей</h2><p style="color:var(--m);margin:0 0 24px">Запишитесь — и мы напомним о визите</p><button class="btn" style="margin:0" data-a="dw">Записаться</button></div>`;
+const RU=()=>S.booked?`<div class="cr"><small>ЧЕРЕЗ 5 ДНЕЙ</small><h3>${dt()}</h3><p>${nms()}</p><div style="display:flex;gap:10px;margin-top:16px"><button class="btn o" style="margin:0;height:44px;width:auto;flex:1" data-a="x:mv">Перенести</button><button class="btn o" style="margin:0;height:44px;width:auto;flex:1;border-color:transparent;color:var(--m)" data-a="x:cx">Отменить</button></div></div>`:`<div style="text-align:center;padding:40px 0"><h2 style="margin:0 0 8px">Пока нет записей</h2><p style="color:var(--m);margin:0 0 24px">Запишитесь — и мы напомним о визите</p><button class="btn" style="margin:0" data-a="dw">Записаться</button></div>`;
 const HS=()=>[["24 ноября","Роман · Мужская стрижка · Артём"],["9 ноября","Милена · Окрашивание · Елена"],["26 октября","Дарья · Детская стрижка · Ирина"]].map(h=>`<div class="cr"><h3 style="margin:0 0 4px">${h[0]}</h3><p>${h[1]}</p></div>`).join("");
 const sheet=h=>{const s=document.createElement("div");s.className="sh";s.innerHTML=`<div>${h}</div>`;document.body.appendChild(s);requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add("on")));s.onclick=e=>{if(e.target==s)cl()}},cl=()=>{const s=$(".sh");if(s){s.classList.remove("on");setTimeout(()=>s.remove(),450)}};
 const DAT=["Елене","Артёму","Ирине","Сергею","Алине","Даниилу","Марине","Руслану","Ксении","Тимуру"],BK=`<div class="top"><button class="bk" data-a="x:bb">‹</button></div>`;
@@ -118,7 +118,7 @@ done:()=>`<div class="ok"><svg viewBox="0 0 46 34"><path d="M5 18 17 29 41 5"/><
 <div class="cd u" style="animation-delay:.4s"><h3>${DN[S.day-7]}, ${S.day} декабря · ${S.slot}</h3>${M.map((m,i)=>S.f[i]?`<p><div><b>${m[1].split(" ")[0].replace(",","")}</b><span>${m[2]}</span></div><b style="color:var(--g)">${S.slot}</b></p>`:"").join("")}</div><div style="flex:1;min-height:20px"></div><button class="btn" style="margin:0" data-a="tab:rec">Мои записи</button><button class="btn o" data-a="new">Новая запись</button>`};
 const TS=["home","rec","mst","prof"];
 function go(n,back,fd){const e=document.createElement("section"),t=TS.includes(n)?" t":"";e.className="sc"+t+(fd?" ff":back?" fl":" fr");e.innerHTML=V[n]();e.dataset.n=n;e.dataset.t=t;$("#app").appendChild(e);const o=cur;cur=e;
-requestAnimationFrame(()=>requestAnimationFrame(()=>{e.className="sc"+t;if(o){o.className="sc"+o.dataset.t+(fd?" ff":back?" fr":" fl");setTimeout(()=>o.remove(),620)}}))}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{e.className="sc"+t;if(o){o.className="sc"+o.dataset.t+(fd?" ff":back?" fr":" fl");setTimeout(()=>o.remove(),560)}}))}
 const cta=t=>{const c=$("#cta");if(c)c.textContent=t};
 document.addEventListener("click",ev=>{const t=ev.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,n=cur.dataset.n;
 if(a=="bk")return go(n=="svc"&&S.fh?"home":ORD[ORD.indexOf(n)-1],1);
